@@ -8,6 +8,8 @@ import Wishlist from "../pages/wishlist/Wishlist";
 import Login from "../pages/login/Login";
 import Register from "../pages/register/Register";
 import Checkout from "../pages/checkout/Checkout";
+import Shop from "../pages/shop/Shop";
+import CustomFootwear from "../pages/custom/CustomFootwear";
 
 function AppRoutes() {
   return (
@@ -16,6 +18,8 @@ function AppRoutes() {
       <Route path="/" element={<Home />} />
 
       <Route path="/products" element={<Products />} />
+      <Route path="/shop" element={<Shop />} />
+      <Route path="/custom-footwear" element={<CustomFootwear />} />
 
       <Route
         path="/products/:id"
