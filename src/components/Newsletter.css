@@ -1,0 +1,71 @@
+
+.newsletter-section {
+  background: #212529;
+  color: white;
+  padding: 65px 15px;
+}
+
+.newsletter-content h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.newsletter-content p {
+  color: #ddd;
+  font-size: 16px;
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  max-width: 550px;
+  margin: 30px auto 20px;
+  gap: 10px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  min-width: 0;
+}
+
+.newsletter-form button {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.newsletter-form button:hover {
+  background: #c82333;
+}
+
+.newsletter-message {
+  color: #ffc107 !important;
+  font-weight: bold;
+}
+
+.newsletter-content small {
+  color: #bbb;
+}
+
+@media (max-width: 576px) {
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form button {
+    width: 100%;
+  }
+
+  .newsletter-content h2 {
+    font-size: 25px;
+  }
+}

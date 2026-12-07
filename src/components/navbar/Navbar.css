@@ -1,0 +1,267 @@
+/* =================================
+   SHoEAURA PROFESSIONAL NAVBAR
+================================= */
+.shoe-navbar {
+  width: 100%;
+  min-height: 75px;
+  background: #171717 !important;
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Main Container */
+.shoe-navbar .container-fluid {
+  display: flex;
+  align-items: center;
+}
+
+/* =================================
+   LOGO
+================================= */
+.shoe-logo {
+  font-size: 30px !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.shoe-logo:hover {
+  color: #d6d6d6 !important;
+}
+
+/* =================================
+   NAVIGATION LINKS
+================================= */
+.shoe-navbar .navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shoe-navbar .nav-link {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 12px !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.shoe-navbar .nav-link:hover {
+  color: #bdbdbd !important;
+}
+
+/* =================================
+   PROFESSIONAL SEARCH BAR
+================================= */
+.shoe-search-form {
+  display: flex;
+  align-items: center;
+  width: 270px;
+  height: 42px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 25px;
+  padding: 0 6px 0 16px;
+  margin: 0 18px;
+  transition: all 0.3s ease;
+}
+
+.shoe-search-form:hover {
+  border-color: #cccccc;
+}
+
+.shoe-search-form:focus-within {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
+
+.shoe-search-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #212529;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.shoe-search-input::placeholder {
+  color: #888888;
+  font-size: 13px;
+}
+
+.shoe-search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.shoe-search-button {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #171717;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.shoe-search-button i {
+  font-size: 14px;
+}
+
+.shoe-search-button:hover {
+  background: #444444;
+  transform: scale(1.05);
+}
+
+/* =================================
+   WISHLIST AND CART COUNT
+================================= */
+.count-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.navbar-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  background: #ffffff;
+  color: #171717;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+/* =================================
+   ACCOUNT
+================================= */
+.account-link {
+  white-space: nowrap;
+}
+
+/* =================================
+   LOGOUT BUTTON
+================================= */
+.logout-btn {
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #ffffff;
+  border-radius: 5px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* =================================
+   MOBILE MENU BUTTON
+================================= */
+.shoe-navbar .navbar-toggler {
+  border: 1px solid #777777;
+  padding: 6px 10px;
+}
+
+.shoe-navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+@media (max-width: 1199px) {
+  .shoe-logo {
+    font-size: 26px !important;
+  }
+
+  .shoe-navbar .nav-link {
+    font-size: 13px;
+    padding: 8px 9px !important;
+  }
+
+  .shoe-search-form {
+    width: 220px;
+    margin: 0 10px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+@media (max-width: 991px) {
+  .shoe-navbar {
+    padding: 12px 0;
+  }
+
+  .shoe-navbar .navbar-collapse {
+    padding: 15px 0;
+    margin-top: 12px;
+    border-top: 1px solid #444444;
+  }
+
+  .shoe-navbar .navbar-nav {
+    align-items: flex-start !important;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .shoe-navbar .nav-link {
+    display: block;
+    width: 100%;
+    padding: 10px 5px !important;
+  }
+
+  .shoe-search-form {
+    width: 100%;
+    max-width: 450px;
+    margin: 12px 0;
+  }
+
+  .logout-btn {
+    margin: 10px 0;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+@media (max-width: 576px) {
+  .shoe-navbar .container-fluid {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .shoe-logo {
+    font-size: 25px !important;
+  }
+
+  .shoe-search-form {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,25 @@
+
+.wishlist-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: white;
+  color: #777;
+  font-size: 24px;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 2;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.2);
+  color: red;
+}
+
+.wishlist-btn .bi-heart-fill {
+  color: red;
+}

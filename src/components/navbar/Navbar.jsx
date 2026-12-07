@@ -1,164 +1,199 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "./Navbar.css";
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const closeMenu = () => {
-    setMenuOpen(false);
+  const getUser = () => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("shoeAuraLoggedInUser")
+      );
+    } catch {
+      return null;
+    }
+  };
+
+  const getCount = (key) => {
+    try {
+      const items = JSON.parse(
+        localStorage.getItem(key) || "[]"
+      );
+
+      if (!Array.isArray(items)) return 0;
+
+      if (key === "cart") {
+        return items.reduce(
+          (total, item) =>
+            total + Number(item.quantity || 1),
+          0
+        );
+      }
+
+      return items.length;
+    } catch {
+      return 0;
+    }
+  };
+
+  const [user, setUser] = useState(getUser);
+  const [wishlistCount, setWishlistCount] = useState(
+    () => getCount("wishlist")
+  );
+  const [cartCount, setCartCount] = useState(
+    () => getCount("cart")
+  );
+
+  const [searchText, setSearchText] = useState("");
+
+  // Update Navbar
+  useEffect(() => {
+    const updateNavbar = () => {
+      setUser(getUser());
+      setWishlistCount(getCount("wishlist"));
+      setCartCount(getCount("cart"));
+    };
+
+    window.addEventListener("shoeAuraAuthChanged", updateNavbar);
+    window.addEventListener("shoeAuraCartChanged", updateNavbar);
+    window.addEventListener("shoeAuraWishlistChanged", updateNavbar);
+    window.addEventListener("storage", updateNavbar);
+
+    return () => {
+      window.removeEventListener("shoeAuraAuthChanged", updateNavbar);
+      window.removeEventListener("shoeAuraCartChanged", updateNavbar);
+      window.removeEventListener("shoeAuraWishlistChanged", updateNavbar);
+      window.removeEventListener("storage", updateNavbar);
+    };
+  }, []);
+
+  // Search Products
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const query = searchText.trim();
+
+    if (!query) return;
+
+    navigate(`/products?search=${encodeURIComponent(query)}`);
+    setSearchText("");
+  };
+
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("shoeAuraLoggedInUser");
+    setUser(null);
+
+    window.dispatchEvent(
+      new Event("shoeAuraAuthChanged")
+    );
+
+    alert("Logout Successful!");
+    navigate("/");
   };
 
   return (
-    <>
-      <style>{`
-        .shoe-navbar {
-          width: 100%;
-          background: #212529;
-          color: white;
-          position: relative;
-          z-index: 1000;
-        }
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shoe-navbar">
+      <div className="container-fluid px-4">
 
-        .shoe-navbar-container {
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 14px 5%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
+        {/* Logo */}
+        <Link className="navbar-brand shoe-logo" to="/">
+          ShoeAura
+        </Link>
 
-        .shoe-brand {
-          color: white;
-          font-size: 27px;
-          font-weight: bold;
-          text-decoration: none;
-          white-space: nowrap;
-        }
+        {/* Mobile Menu */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#shoeNavbar"
+          aria-controls="shoeNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-        .shoe-brand:hover {
-          color: #ddd;
-        }
+        <div className="collapse navbar-collapse" id="shoeNavbar">
 
-        .shoe-nav-links {
-          display: flex;
-          align-items: center;
-          gap: 25px;
-        }
+          {/* Navigation Links */}
+          <ul className="navbar-nav mx-auto align-items-center">
 
-        .shoe-nav-links a {
-          color: white;
-          text-decoration: none;
-          font-size: 16px;
-          white-space: nowrap;
-        }
+            <li className="nav-item">
+              <Link className="nav-link" to="/">Home</Link>
+            </li>
 
-        .shoe-nav-links a:hover,
-        .shoe-nav-links a.active {
-          color: #ffc107;
-        }
+            <li className="nav-item">
+              <Link className="nav-link" to="/products">Products</Link>
+            </li>
 
-        .shoe-menu-toggle {
-          display: none;
-          background: transparent;
-          border: 1px solid #888;
-          border-radius: 5px;
-          color: white;
-          font-size: 26px;
-          width: 45px;
-          height: 42px;
-          cursor: pointer;
-          align-items: center;
-          justify-content: center;
-        }
+            <li className="nav-item">
+              <Link className="nav-link" to="/shop">Shop</Link>
+            </li>
 
-        .shoe-menu-toggle:focus-visible {
-          outline: 2px solid #ffc107;
-          outline-offset: 3px;
-        }
+            <li className="nav-item">
+              <Link className="nav-link" to="/custom-footwear">
+                Custom Footwear
+              </Link>
+            </li>
 
-        @media (max-width: 900px) {
-          .shoe-navbar-container {
-            flex-wrap: wrap;
-          }
+          </ul>
 
-          .shoe-menu-toggle {
-            display: flex;
-          }
-
-          .shoe-nav-links {
-            display: none;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 0;
-            width: 100%;
-            padding-top: 12px;
-          }
-
-          .shoe-nav-links.menu-open {
-            display: flex;
-          }
-
-          .shoe-nav-links a {
-            display: block;
-            padding: 13px 5px;
-            border-top: 1px solid #41464b;
-          }
-        }
-      `}</style>
-
-      <header className="shoe-navbar">
-        <nav className="shoe-navbar-container">
-          <Link
-            to="/"
-            className="shoe-brand"
-            onClick={closeMenu}
+          {/* Professional Search Bar */}
+          <form
+            className="shoe-search-form"
+            onSubmit={handleSearch}
           >
-            ShoeAura
+            <input
+              type="search"
+              className="shoe-search-input"
+              placeholder="Search shoes, sneakers..."
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              aria-label="Search products"
+            />
+
+            <button
+              type="submit"
+              className="shoe-search-button"
+              aria-label="Search"
+            >
+              <i className="bi bi-search"></i>
+            </button>
+          </form>
+
+          {/* Wishlist */}
+          <Link
+            className="nav-link count-link"
+            to="/wishlist"
+          >
+            ❤️ Wishlist
+            <span className="navbar-count">{wishlistCount}</span>
           </Link>
 
-          <button
-            type="button"
-            className="shoe-menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="shoe-navigation-links"
+          {/* Cart */}
+          <Link
+            className="nav-link count-link"
+            to="/cart"
           >
-            {menuOpen ? "✕" : "☰"}
-          </button>
+            🛒 Cart
+            <span className="navbar-count">{cartCount}</span>
+          </Link>
 
-          <div
-            id="shoe-navigation-links"
-            className={`shoe-nav-links ${menuOpen ? "menu-open" : ""}`}
+          {/* Account */}
+          <Link
+            className="nav-link account-link"
+            to="/account"
           >
-            <NavLink to="/" onClick={closeMenu}>
-              Home
-            </NavLink>
+            👤 {user?.name || "My Account"}
+          </Link>
 
-            <NavLink to="/shop" onClick={closeMenu}>
-              Products
-            </NavLink>
 
-            <NavLink to="/custom-footwear" onClick={closeMenu}>
-              Custom Footwear
-            </NavLink>
-
-            <NavLink to="/wishlist" onClick={closeMenu}>
-              Wishlist
-            </NavLink>
-
-            <NavLink to="/cart" onClick={closeMenu}>
-              Cart
-            </NavLink>
-
-            <NavLink to="/login" onClick={closeMenu}>
-              Login
-            </NavLink>
-          </div>
-        </nav>
-      </header>
-    </>
+        </div>
+      </div>
+    </nav>
   );
 }
 
